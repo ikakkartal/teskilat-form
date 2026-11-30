@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="tr" translate="no">
+<head>
+<meta charset="UTF-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#8b1e2b">
+<title>Saha Soru ve Şikâyet Formu</title>
+<meta property="og:title" content="Çevre ve Şehircilik · TOKİ – Kentsel Dönüşüm Saha Formu">
+<meta property="og:description" content="Sahadan en çok gelen 5 soru ve şikâyeti yazın.">
+<style>
+  :root{--p:#8b1e2b; --pd:#6d1721; --bg:#f4f1ec; --card:#fff; --text:#2a2622; --muted:#6b655c; --border:#ddd6cb; --err:#b3261e; --ok:#1f7a4d;
+        --sik:#b3261e; --sik-bg:#fbe9e7; --soru:#1d5fa8; --soru-bg:#e7f0fb; --oneri:#1f7a4d; --oneri-bg:#e6f3e6;}
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{margin:0; font-family:-apple-system, "Segoe UI", Roboto, Arial, sans-serif; background:var(--bg); color:var(--text); font-size:16px; line-height:1.45;}
+  header{background:linear-gradient(135deg,var(--p),var(--pd)); color:#fff; padding:22px 16px 40px; padding-top:calc(22px + env(safe-area-inset-top));}
+  header .ust{font-size:12.5px; letter-spacing:.08em; opacity:.85; font-weight:600; text-transform:uppercase;}
+  header h1{margin:6px 0 0; font-size:21px; line-height:1.3;}
+  main{max-width:640px; margin:-26px auto 0; padding:0 16px calc(40px + env(safe-area-inset-bottom));}
+  .card{background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px; margin-bottom:14px; box-shadow:0 4px 14px rgba(0,0,0,.06);}
+  .soru-metni{font-size:16.5px; font-weight:600; color:var(--pd); margin:0;}
+  .not{font-size:13.5px; color:var(--muted); margin:8px 0 0;}
+  h2{font-size:15px; margin:0 0 12px; color:var(--pd);}
+  label.e{display:block; font-size:14px; font-weight:600; margin:12px 0 6px;}
+  label.e:first-of-type{margin-top:0;}
+  .zorunlu{color:var(--err);}
+  input[type=text], input[type=tel], select, textarea{width:100%; font:inherit; font-size:16px; padding:12px; border:1.5px solid var(--border); border-radius:10px; background:#fff; color:var(--text); -webkit-appearance:none; appearance:none;}
+  select{background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%); background-position:calc(100% - 18px) 52%,calc(100% - 12px) 52%; background-size:6px 6px; background-repeat:no-repeat; padding-right:34px;}
+  input:focus, select:focus, textarea:focus{outline:none; border-color:var(--p); box-shadow:0 0 0 3px rgba(139,30,43,.15);}
+  .hatali{border-color:var(--err)!important;}
+  .hata-yazi{color:var(--err); font-size:13px; margin-top:5px; display:none;}
+  .hata-yazi.goster{display:block;}
+  .madde{border-left:5px solid var(--border); transition:border-color .15s;}
+  .madde.dolu{border-left-color:var(--p);}
+  .madde-bas{display:flex; align-items:center; gap:10px; margin-bottom:10px;}
+  .no{width:30px; height:30px; border-radius:50%; background:var(--p); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:15px; flex:none;}
+  .madde-bas b{font-size:15px;}
+  .turler{display:flex; gap:8px; margin-bottom:10px;}
+  .tur{flex:1; border:1.5px solid var(--border); background:#fff; border-radius:10px; padding:10px 4px; font:inherit; font-size:14.5px; font-weight:600; color:var(--muted); cursor:pointer; min-height:44px;}
+  .tur[aria-pressed=true][data-tur=SIKAYET]{background:var(--sik-bg); border-color:var(--sik); color:var(--sik);}
+  .tur[aria-pressed=true][data-tur=SORU]{background:var(--soru-bg); border-color:var(--soru); color:var(--soru);}
+  .tur[aria-pressed=true][data-tur=ONERI]{background:var(--oneri-bg); border-color:var(--oneri); color:var(--oneri);}
+  textarea{min-height:110px; resize:vertical;}
+  .alt{display:flex; justify-content:space-between; align-items:center; margin-top:6px; gap:8px;}
+  .sayac{font-size:12px; color:var(--muted);}
+  .mik{border:1.5px solid var(--border); background:#fff; border-radius:99px; padding:7px 12px; font:inherit; font-size:13.5px; color:var(--pd); cursor:pointer; min-height:38px;}
+  .mik.dinliyor{background:var(--sik-bg); border-color:var(--sik); color:var(--sik);}
+  .ilerleme{position:sticky; bottom:0; background:rgba(244,241,236,.96); backdrop-filter:blur(4px); padding:10px 0 calc(10px + env(safe-area-inset-bottom)); margin:0 -16px; padding-left:16px; padding-right:16px;}
+  .cubuk{height:6px; background:#e4ddd2; border-radius:99px; overflow:hidden; margin-bottom:10px;}
+  .cubuk span{display:block; height:100%; width:0; background:var(--p); transition:width .2s;}
+  button.gonder{width:100%; border:none; background:var(--p); color:#fff; font:inherit; font-size:17px; font-weight:700; padding:15px; border-radius:12px; cursor:pointer; min-height:52px;}
+  button.gonder:disabled{opacity:.6;}
+  .uyari{background:#fff6e0; border:1px solid #e8cf86; color:#6b5110; border-radius:10px; padding:10px 12px; font-size:14px; margin-bottom:10px; display:none;}
+  .uyari.goster{display:block;}
+  .uyari.kirmizi{background:#fbe9e7; border-color:#efb3ab; color:var(--err);}
+  .tesekkur{text-align:center; padding:30px 18px;}
+  .tesekkur .ikon{font-size:54px;}
+  .tesekkur h2{font-size:20px; margin:10px 0 6px;}
+  .tesekkur p{color:var(--muted); margin:0 0 18px;}
+  .tuzak{position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden;}
+  [hidden]{display:none!important;}
+</style>
+</head>
+<body>
+<header>
+  <div class="ust">Çevre ve Şehircilik · TOKİ – Kentsel Dönüşüm</div>
+  <h1>Sahadan Gelen Sorular ve Şikâyetler</h1>
+</header>
+<main>
+  <div id="formAlani">
+    <div class="card">
+      <p class="soru-metni">Çevre ve Şehircilik ile ilgili TOKİ – Kentsel Dönüşüm alanında sahadan en çok gelen 5 soru ve şikâyeti ayrı ayrı yazmanızı istiyoruz.</p>
+      <p class="not">Önce kendi bilgilerinizi girin, sonra her kutuya bir konu yazın. Yazdıklarınız bu telefonda saklanır; yarıda bırakırsanız kaybolmaz.</p>
+    </div>
+
+    <form id="form" novalidate autocomplete="on">
+      <div class="card">
+        <h2>Bilgileriniz</h2>
+        <label class="e" for="adSoyad">Ad Soyad <span class="zorunlu">*</span></label>
+        <input type="text" id="adSoyad" name="name" autocomplete="name" autocapitalize="words" maxlength="80">
+        <div class="hata-yazi" data-hata="adSoyad">Adınızı ve soyadınızı yazın.</div>
+
+        <label class="e" for="telefon">Cep Telefonu <span class="zorunlu">*</span></label>
+        <input type="tel" id="telefon" name="tel" autocomplete="tel" inputmode="tel" placeholder="05xx xxx xx xx" maxlength="16">
+        <div class="hata-yazi" data-hata="telefon">Telefonu 05xx xxx xx xx biçiminde yazın.</div>
+
+        <label class="e" for="mahalle">Mahalle <span class="zorunlu">*</span></label>
+        <select id="mahalle"><option value="">Seçin…</option></select>
+        <div class="hata-yazi" data-hata="mahalle">Mahallenizi seçin.</div>
+
+        <label class="e" for="gorev">Göreviniz <span class="zorunlu">*</span></label>
+        <select id="gorev"><option value="">Seçin…</option></select>
+        <input type="text" id="gorevDiger" placeholder="Görevinizi yazın" maxlength="80" style="margin-top:8px" hidden>
+        <div class="hata-yazi" data-hata="gorev">Görevinizi seçin.</div>
+      </div>
+
+      <div id="maddeler"></div>
+
+      <div class="tuzak" aria-hidden="true"><label>Web sitesi <input type="text" id="tuzak" tabindex="-1" autocomplete="off"></label></div>
+
+      <div class="ilerleme">
+        <div class="uyari" id="uyari"></div>
+        <div class="cubuk"><span id="cubuk"></span></div>
+        <button type="submit" class="gonder" id="btnGonder">GÖNDER</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="card tesekkur" id="tesekkur" hidden>
+    <div class="ikon">✅</div>
+    <h2>Teşekkür ederiz</h2>
+    <p id="tesekkurMetni">Cevaplarınız alındı.</p>
+    <button type="button" class="gonder" id="btnYeni" style="background:#fff; color:var(--p); border:1.5px solid var(--p)">Yeni form doldur</button>
+  </div>
+</main>
+
+<script>
+var API = "https://script.google.com/macros/s/AKfycbxXTcpwiqswJOfi8LRVvtueygff5BQhjj-8GB4DtgB3aRzhSXKhFLfqCllQ6DYXwgLMEQ/exec";
+var FORM_KODU = "cevre-toki-kentsel-donusum";
+var TASLAK = "teskilat-form-" + FORM_KODU;
+var MADDE_SAYISI = 5;
+var MAHALLELER = ["Atalar", "Cevizli", "Cumhuriyet", "Çavuşoğlu", "Esentepe", "Gümüşpınar", "Hürriyet", "Karlıktepe", "Kordonboyu", "Orhantepe", "Petrol-İş", "Soğanlık Orta", "Soğanlık Yeni", "Topselvi", "Uğur Mumcu", "Yakacık Çarşı", "Yakacık Yeni", "Yalı", "Yukarı", "Yunus", "İlçe (mahalle dışı)"];
+var GOREVLER = ["Mahalle Başkanı", "Mahalle Yönetim Kurulu Üyesi", "Sokak Sorumlusu", "Sandık / Müşahit Sorumlusu", "İlçe Yönetim Kurulu Üyesi", "İlçe Yürütme Kurulu Üyesi", "Kadın Kolları", "Gençlik Kolları", "Belediye Meclis Üyesi", "Üye", "Diğer"];
+var TURLER = [["SIKAYET", "Şikâyet"], ["SORU", "Soru"], ["ONERI", "Öneri"]];
+
+function $(id) { return document.getElementById(id); }
+function secenekEkle(sel, liste) { liste.forEach(function (x) { var o = document.createElement("option"); o.value = x; o.textContent = x; sel.appendChild(o); }); }
+secenekEkle($("mahalle"), MAHALLELER);
+secenekEkle($("gorev"), GOREVLER);
+
+// ---- Madde kutuları ----
+var Tanima = window.SpeechRecognition || window.webkitSpeechRecognition;
+var html = "";
+for (var i = 1; i <= MADDE_SAYISI; i++) {
+  html += '<div class="card madde" id="m' + i + '">' +
+    '<div class="madde-bas"><div class="no">' + i + '</div><b>' + i + '. konu</b></div>' +
+    '<div class="turler" role="group" aria-label="' + i + '. konunun türü">' +
+    TURLER.map(function (t) { return '<button type="button" class="tur" data-tur="' + t[0] + '" aria-pressed="false">' + t[1] + '</button>'; }).join("") +
+    '</div>' +
+    '<textarea id="t' + i + '" maxlength="2000" placeholder="Sahada en çok duyduğunuz bir soruyu veya şikâyeti buraya yazın…"></textarea>' +
+    '<div class="hata-yazi" data-hata="m' + i + '">Bu konunun Şikâyet, Soru ya da Öneri olduğunu seçin.</div>' +
+    '<div class="alt"><span class="sayac" id="s' + i + '">0 / 2000</span>' + (Tanima ? '<button type="button" class="mik" data-mik="' + i + '">🎤 Sesle yaz</button>' : '') + '</div>' +
+    '</div>';
+}
+$("maddeler").innerHTML = html;
+
+function tur(i) { var b = document.querySelector('#m' + i + ' .tur[aria-pressed=true]'); return b ? b.getAttribute("data-tur") : ""; }
+function turSec(i, t) {
+  Array.prototype.forEach.call(document.querySelectorAll('#m' + i + ' .tur'), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-tur") === t ? "true" : "false"); });
+}
+function buyut(t) { t.style.height = "auto"; t.style.height = Math.max(110, t.scrollHeight + 4) + "px"; }
+
+document.addEventListener("click", function (e) {
+  var b = e.target.closest(".tur");
+  if (b) {
+    var i = b.closest(".madde").id.slice(1);
+    turSec(i, b.getAttribute("aria-pressed") === "true" ? "" : b.getAttribute("data-tur"));
+    hataGizle("m" + i); guncelle(); kaydet();
+  }
+  var m = e.target.closest(".mik");
+  if (m) sesleYaz(m);
+});
+
+// ---- Sesle yazma (telefon destekliyorsa) ----
+var dinleyen = null;
+function sesleYaz(btn) {
+  if (dinleyen) { dinleyen.stop(); return; }
+  var i = btn.getAttribute("data-mik"), t = $("t" + i);
+  var r = new Tanima();
+  r.lang = "tr-TR"; r.interimResults = false; r.continuous = false;
+  r.onresult = function (ev) {
+    var s = ""; for (var k = ev.resultIndex; k < ev.results.length; k++) s += ev.results[k][0].transcript;
+    t.value = (t.value ? t.value.replace(/\s*$/, " ") : "") + s.trim();
+    buyut(t); guncelle(); kaydet();
+  };
+  r.onend = function () { btn.classList.remove("dinliyor"); btn.textContent = "🎤 Sesle yaz"; dinleyen = null; };
+  r.onerror = function () { uyari("Ses tanıma çalışmadı. Klavyedeki mikrofon tuşunu da kullanabilirsiniz.", true); };
+  try { r.start(); dinleyen = r; btn.classList.add("dinliyor"); btn.textContent = "⏹ Dinliyorum… bitir"; } catch (x) {}
+}
+
+// ---- Telefon biçimi ----
+function telRakam(s) { var d = String(s || "").replace(/\D/g, ""); if (d.indexOf("90") === 0 && d.length === 12) d = d.slice(2); if (d.length === 10 && d[0] === "5") d = "0" + d; return d; }
+$("telefon").addEventListener("blur", function () {
+  var d = telRakam(this.value);
+  if (/^05\d{9}$/.test(d)) this.value = d.slice(0, 4) + " " + d.slice(4, 7) + " " + d.slice(7, 9) + " " + d.slice(9);
+});
+$("gorev").addEventListener("change", function () { $("gorevDiger").hidden = this.value !== "Diğer"; if (this.value === "Diğer") $("gorevDiger").focus(); });
+
+// ---- Taslak (yalnız bu telefonda) ----
+function veri() {
+  var maddeler = [];
+  for (var i = 1; i <= MADDE_SAYISI; i++) maddeler.push({ tur: tur(i), metin: $("t" + i).value });
+  return { adSoyad: $("adSoyad").value, telefon: $("telefon").value, mahalle: $("mahalle").value, gorev: $("gorev").value, gorevDiger: $("gorevDiger").value, maddeler: maddeler };
+}
+function kaydet() { try { localStorage.setItem(TASLAK, JSON.stringify(veri())); } catch (x) {} }
+function yukle() {
+  var v; try { v = JSON.parse(localStorage.getItem(TASLAK) || "null"); } catch (x) {}
+  if (!v) return;
+  $("adSoyad").value = v.adSoyad || ""; $("telefon").value = v.telefon || ""; $("mahalle").value = v.mahalle || "";
+  $("gorev").value = v.gorev || ""; $("gorevDiger").value = v.gorevDiger || ""; $("gorevDiger").hidden = v.gorev !== "Diğer";
+  (v.maddeler || []).forEach(function (m, k) { if (k < MADDE_SAYISI) { $("t" + (k + 1)).value = m.metin || ""; turSec(k + 1, m.tur || ""); } });
+}
+function guncelle() {
+  var dolu = 0;
+  for (var i = 1; i <= MADDE_SAYISI; i++) {
+    var t = $("t" + i), v = t.value.trim();
+    if (v) dolu++;
+    $("m" + i).classList.toggle("dolu", !!v);
+    $("s" + i).textContent = t.value.length + " / 2000";
+  }
+  $("cubuk").style.width = (dolu * 100 / MADDE_SAYISI) + "%";
+  $("btnGonder").textContent = dolu ? "GÖNDER (" + dolu + " / " + MADDE_SAYISI + " konu)" : "GÖNDER";
+  return dolu;
+}
+document.getElementById("form").addEventListener("input", function (e) {
+  if (e.target.tagName === "TEXTAREA") { buyut(e.target); hataGizle(e.target.id.replace("t", "m")); }
+  else hataGizle(e.target.id === "gorevDiger" ? "gorev" : e.target.id);
+  guncelle(); kaydet(); uyariGizle(); eksikOnay = false;
+});
+document.getElementById("form").addEventListener("change", function () { kaydet(); });
+
+// ---- Hata gösterimi ----
+function hataGoster(ad) { var h = document.querySelector('[data-hata="' + ad + '"]'); if (h) h.classList.add("goster"); var a = $(ad); if (a && a.tagName !== "DIV") a.classList.add("hatali"); }
+function hataGizle(ad) { var h = document.querySelector('[data-hata="' + ad + '"]'); if (h) h.classList.remove("goster"); var a = $(ad); if (a) a.classList.remove("hatali"); }
+function uyari(m, kirmizi) { var u = $("uyari"); u.textContent = m; u.className = "uyari goster" + (kirmizi ? " kirmizi" : ""); }
+function uyariGizle() { $("uyari").className = "uyari"; }
+
+// ---- Gönder ----
+var eksikOnay = false, gonderiliyor = false;
+document.getElementById("form").addEventListener("submit", function (e) {
+  e.preventDefault();
+  if (gonderiliyor) return;
+  var v = veri(), ilkHata = null;
+  function hata(ad, el) { hataGoster(ad); if (!ilkHata) ilkHata = el || $(ad); }
+  if (v.adSoyad.trim().split(/\s+/).filter(Boolean).length < 2) hata("adSoyad");
+  if (!/^05\d{9}$/.test(telRakam(v.telefon))) hata("telefon");
+  if (!v.mahalle) hata("mahalle");
+  if (!v.gorev || (v.gorev === "Diğer" && !v.gorevDiger.trim())) hata("gorev", v.gorev ? $("gorevDiger") : $("gorev"));
+  var dolu = 0;
+  v.maddeler.forEach(function (m, k) { if (m.metin.trim()) { dolu++; if (!m.tur) hata("m" + (k + 1), $("m" + (k + 1))); } });
+  if (!ilkHata && !dolu) { uyari("En az bir konu yazın.", true); ilkHata = $("t1"); }
+  if (ilkHata) {
+    if (!$("uyari").classList.contains("goster")) uyari("Kırmızı işaretli yerleri tamamlayın.", true);
+    ilkHata.scrollIntoView({ behavior: "smooth", block: "center" });
+    return;
+  }
+  if (dolu < MADDE_SAYISI && !eksikOnay) {
+    eksikOnay = true;
+    uyari(MADDE_SAYISI + " konu istendi, siz " + dolu + " konu yazdınız. Eklemek istemiyorsanız yeniden GÖNDER'e basın.");
+    return;
+  }
+  gonder(v);
+});
+
+function gonder(v) {
+  gonderiliyor = true;
+  var btn = $("btnGonder"); btn.disabled = true; btn.textContent = "Gönderiliyor…";
+  uyariGizle();
+  var govde = {
+    islem: "gonder", formKodu: FORM_KODU, tuzak: $("tuzak").value,
+    adSoyad: v.adSoyad.trim(), telefon: telRakam(v.telefon), mahalle: v.mahalle,
+    gorev: v.gorev === "Diğer" ? v.gorevDiger.trim() : v.gorev,
+    maddeler: v.maddeler.filter(function (m) { return m.metin.trim(); }).map(function (m) { return { tur: m.tur, metin: m.metin.trim() }; })
+  };
+  var zaman = typeof AbortController !== "undefined" ? new AbortController() : null;
+  var sayac = setTimeout(function () { if (zaman) zaman.abort(); }, 60000);
+  fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(govde), redirect: "follow", credentials: "omit", signal: zaman ? zaman.signal : undefined })
+    .then(function (r) { return r.json(); })
+    .then(function (c) {
+      if (!c || c.hata) throw new Error((c && c.hata) || "Bilinmeyen hata");
+      try { localStorage.removeItem(TASLAK); } catch (x) {}
+      $("tesekkurMetni").textContent = govde.adSoyad + ", " + govde.maddeler.length + " konu başarıyla gönderildi.";
+      $("formAlani").hidden = true; $("tesekkur").hidden = false; window.scrollTo(0, 0);
+    })
+    .catch(function (x) {
+      var m = x && x.name === "AbortError" ? "İnternet yavaş, gönderim tamamlanamadı." : (x && x.message && !/fetch|network|JSON/i.test(x.message) ? x.message : "Gönderilemedi. İnternet bağlantınızı kontrol edin.");
+      uyari(m + " Yazdıklarınız silinmedi; yeniden GÖNDER'e basın.", true);
+    })
+    .then(function () { clearTimeout(sayac); gonderiliyor = false; btn.disabled = false; guncelle(); });
+}
+
+$("btnYeni").addEventListener("click", function () {
+  var kisi = { adSoyad: $("adSoyad").value, telefon: $("telefon").value, mahalle: $("mahalle").value, gorev: $("gorev").value, gorevDiger: $("gorevDiger").value };
+  document.getElementById("form").reset();
+  for (var i = 1; i <= MADDE_SAYISI; i++) { turSec(i, ""); buyut($("t" + i)); }
+  $("adSoyad").value = kisi.adSoyad; $("telefon").value = kisi.telefon; $("mahalle").value = kisi.mahalle; $("gorev").value = kisi.gorev; $("gorevDiger").value = kisi.gorevDiger;
+  eksikOnay = false; guncelle(); kaydet();
+  $("tesekkur").hidden = true; $("formAlani").hidden = false; window.scrollTo(0, 0);
+});
+
+yukle();
+for (var k = 1; k <= MADDE_SAYISI; k++) buyut($("t" + k));
+guncelle();
+</script>
+</body>
+</html>
